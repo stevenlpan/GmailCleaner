@@ -2,14 +2,30 @@
 
 A **free**, privacy-focused tool to bulk unsubscribe from emails, delete emails by sender, and mark emails as read. No subscriptions, no data collection - runs 100% on your machine.
 
-
-![Python](https://img.shields.io/badge/Python-3.9+-blue?style=flat-square&logo=python)
-![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker)
-![Gmail API](https://img.shields.io/badge/Gmail-API-EA4335?style=flat-square&logo=gmail)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
-![GitHub stars](https://img.shields.io/github/stars/Gururagavendra/gmail-cleaner?style=flat-square&logo=github)
+[![Latest Release](https://img.shields.io/github/v/release/Gururagavendra/gmail-cleaner?style=flat-square&logo=github&label=Release)](https://github.com/Gururagavendra/gmail-cleaner/releases)
+[![Python](https://img.shields.io/badge/Python-3.9+-blue?style=flat-square&logo=python)](https://www.python.org/downloads/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker)](https://hub.docker.com/r/gururagavendra/gmail-cleaner)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Gururagavendra/gmail-cleaner/tests.yml?style=flat-square&logo=github&label=Tests)](https://github.com/Gururagavendra/gmail-cleaner/actions/workflows/tests.yml)
+[![Coverage](https://img.shields.io/codecov/c/github/Gururagavendra/gmail-cleaner?style=flat-square&logo=codecov&label=Coverage)](https://codecov.io/gh/Gururagavendra/gmail-cleaner)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/Gururagavendra/gmail-cleaner?style=flat-square&logo=github)](https://github.com/Gururagavendra/gmail-cleaner/stargazers)
+[![Open Issues](https://img.shields.io/github/issues/Gururagavendra/gmail-cleaner?style=flat-square&logo=github)](https://github.com/Gururagavendra/gmail-cleaner/issues)
+[![Code style: Ruff](https://img.shields.io/badge/Code%20Style-Ruff-orange?style=flat-square)](https://docs.astral.sh/ruff/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
+[![Security](https://img.shields.io/badge/Security-Policy-blue?style=flat-square)](SECURITY.md)
 
 > **No Subscription Required - Free Forever**
+
+## 🚀 Download & Install
+
+The easiest way to use Gmail Cleaner is to download the standalone app for your operating system.
+
+1.  Go to the [Releases](https://github.com/Gururagavendra/gmail-cleaner/releases) page.
+2.  Download the ZIP archive for your OS:
+    *   **Windows**: `gmail-cleaner-windows-latest.zip` (contains `.exe`)
+    *   **macOS**: `gmail-cleaner-macos-14.zip` (contains binary)
+    *   **Linux**: `gmail-cleaner-ubuntu-latest.zip` (contains binary)
+3.  Extract the ZIP archive and run the executable. Follow the on-screen instructions to upload your `credentials.json`.
 
 ## Features
 
@@ -32,12 +48,12 @@ A **free**, privacy-focused tool to bulk unsubscribe from emails, delete emails 
 
 Works on **all major platforms** - both Docker and local installation:
 
-| Platform | Docker | Local (Python) |
-|----------|--------|----------------|
-| Linux (x86_64) | Native | Native |
-| Windows (x86_64) | Native | Native |
-| macOS Intel | Native | Native |
-| macOS Apple Silicon (M1/M2/M3/M4) | Native | Native |
+| Platform | Standalone App | Docker | Local (Python) |
+|----------|----------------|--------|----------------|
+| Linux (x86_64) | Native | Native | Native |
+| Windows (x86_64) | Native | Native | Native |
+| macOS Intel | Native | Native | Native |
+| macOS Apple Silicon (M1/M2/M3/M4) | Native | Native | Native |
 
 ## Security & Privacy
 
@@ -69,12 +85,17 @@ Lets make this tool a better one by improving as much as possible, All features 
 
 ## Prerequisites
 
+- **Standalone App**: No prerequisites required.
 - **Docker**: [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 - **Local (Python)**: [Python 3.9+](https://www.python.org/downloads/) and [uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ## Setup
 
 **Important**: You must create your **OWN** Google Cloud credentials. This app doesn't include pre-configured OAuth - that's what makes it privacy-focused! Each user runs their own instance with their own credentials.
+
+Once you have your `credentials.json`, you can either:
+- **Standalone App**: Simply upload it via the app's user interface.
+- **Docker/Python**: Place it in the project root folder.
 
 ### 1. Get Google OAuth Credentials
 
@@ -129,7 +150,14 @@ cd gmail-cleaner
 
 ## Usage
 
-### Option A: Docker (Recommended)
+### Option A: Standalone App (Recommended)
+
+1.  Download and extract the app from the [Releases](https://github.com/Gururagavendra/gmail-cleaner/releases) page.
+2.  Launch the application.
+3.  When prompted, upload your `credentials.json` file.
+4.  Click **"Sign In"** and follow the OAuth flow in your browser.
+
+### Option B: Docker (Alternative / Server Mode)
 
 1. Pull the latest image and start the container:
 ```bash
@@ -193,7 +221,7 @@ rm -f ./data/token.json
 docker compose up
 ```
 
-### Option B: Python (with uv)
+### Option C: Python (Development)
 
 ```bash
 uv sync
@@ -391,6 +419,26 @@ This error occurs when you try to use an **IP address** in the redirect URI (e.g
    - Set `OAUTH_HOST=mygmail.duckdns.org` in docker-compose.yml
 
 **Remember:** The redirect URI in Google Cloud Console must exactly match what you set in `OAUTH_HOST` + port.
+
+## 🛠️ Development & Building
+
+If you want to build the standalone app yourself:
+
+1.  Install [Python 3.9+](https://www.python.org/downloads/) and [uv](https://docs.astral.sh/uv/).
+2.  Clone the repository:
+    ```bash
+    git clone https://github.com/Gururagavendra/gmail-cleaner.git
+    cd gmail-cleaner
+    ```
+3.  Install dependencies:
+    ```bash
+    uv sync
+    ```
+4.  Build the app:
+    ```bash
+    uv run python build_app.py
+    ```
+    The built application will be available in the `dist/gmail-cleaner/` folder.
 
 ## Contributing
 

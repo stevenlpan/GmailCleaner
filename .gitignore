@@ -22,6 +22,9 @@ Thumbs.db
 
 # Personal notes (not committed)
 IMPROVEMENTS.md
+AGENTS.md
+
+**/AGENTS.md
 
 # Test/Coverage artifacts
 .coverage
@@ -29,5 +32,6 @@ IMPROVEMENTS.md
 htmlcov/
 coverage.xml
 
-# GitHub Copilot instructions (user specific)
-.github/copilot-instructions.md
+# PyInstaller
+build/
+dist/
